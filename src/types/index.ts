@@ -12,7 +12,8 @@ export type ProductCategory =
   | 'Electrical Equipment'
   | 'Purifiers'
   | 'Heat Exchangers'
-  | 'Anchors'
+  | 'Hydraulics & Cranes'
+  | 'Anchor & Chain'
   | 'Ropes'
   | 'Stores';
 

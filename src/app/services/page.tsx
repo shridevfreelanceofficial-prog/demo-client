@@ -11,15 +11,19 @@ import {
   CheckCircle2, 
   Clock, 
   ShieldCheck, 
-  MessageCircle,
-  FileSpreadsheet
+  FileSpreadsheet,
+  SprayCan,
+  Bug
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function ServicesPage() {
   const serviceIcons: Record<string, React.ReactNode> = {
     'repair': <Wrench size={28} />,
     'hull-cleaning': <Sparkles size={28} />,
-    'express-shipment': <PlaneTakeoff size={28} />
+    'express-shipment': <PlaneTakeoff size={28} />,
+    'cargo-hold-cleaning': <SprayCan size={28} />,
+    'pest-control': <Bug size={28} />
   };
 
   return (
@@ -147,7 +151,7 @@ export default function ServicesPage() {
                         gap: '6px'
                       }}
                     >
-                      <MessageCircle size={15} color="#25D366" />
+                      <WhatsAppIcon size={15} color="#25D366" />
                       <span>WhatsApp</span>
                     </a>
                   </div>

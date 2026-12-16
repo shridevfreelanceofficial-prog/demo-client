@@ -8,12 +8,12 @@ import {
   ArrowRight, 
   ShieldCheck, 
   PhoneCall, 
-  MessageCircle, 
   ChevronRight,
   Clock,
   Award
 } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 interface ServicePageTemplateProps {
   service: ServiceDetail;
@@ -210,7 +210,7 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
                     textDecoration: 'none'
                   }}
                 >
-                  <MessageCircle size={16} />
+                  <WhatsAppIcon size={16} />
                   <span>Inquire on WhatsApp</span>
                 </a>
 
@@ -264,7 +264,9 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
               {[
                 { slug: 'repair', name: 'Repair & Overhaul' },
                 { slug: 'hull-cleaning', name: 'Hull Cleaning & Diving' },
-                { slug: 'express-shipment', name: 'Express Shipment' }
+                { slug: 'express-shipment', name: 'Express Shipment' },
+                { slug: 'cargo-hold-cleaning', name: 'Cargo Hold Cleaning' },
+                { slug: 'pest-control', name: 'Pest Control Service' }
               ].filter(s => s.slug !== service.slug).map(s => (
                 <Link
                   key={s.slug}

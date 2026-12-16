@@ -20,13 +20,15 @@ import {
   CheckCircle2,
   Anchor,
   Clock,
-  MessageCircle,
   PhoneCall,
   Search,
   Award,
   Layers,
-  ChevronRight
+  ChevronRight,
+  SprayCan,
+  Bug
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function HomePage() {
   const { openRFQ } = useRFQ();
@@ -37,18 +39,19 @@ export default function HomePage() {
   const featuredProducts = PRODUCTS.slice(0, 8);
 
   const categoryDescriptions: Record<string, string> = {
-    'Engine Spare Parts': 'Pistons, cylinder liners, cylinder heads, valves & fuel injection systems',
+    'Engine Spare Parts': 'Low, medium & high-speed engine pistons, cylinder liners, heads, valves & fuel injection systems',
     'Turbochargers': 'Complete assemblies, rotor shafts, turbine blades & nozzle rings',
     'Purifiers': 'Centrifugal fuel & lube oil separators, bowls & seal rings',
     'Heat Exchangers': 'Plate type coolers, titanium plates, gaskets & fresh water generators',
-    'Compressors': '2-stage marine air compressors, valve plates, piston rings & gaskets',
+    'Compressors': 'Main air, working air & refrigeration compressors, valve plates, piston rings & gaskets',
+    'Hydraulics & Cranes': 'Marine deck cranes, axial piston pumps, winch motors & proportional hydraulic valves',
     'Pumps': 'Lube oil, ballast, centrifugal, screw, boiler feed & oily bilge pumps',
     'Valves': 'Marine JIS/DIN bronze & cast steel globe, butterfly, storm & safety valves',
     'Motors': 'IP44 & IP56 marine 3-phase asynchronous & explosion-proof electric motors',
     'Navigation Equipment': 'Radar scanners, ECDIS, gyrocompasses, GPS & tachometer indicators',
     'Automation Systems': 'Pressure transducers, temperature transmitters, sensors & PLC units',
     'Electrical Equipment': 'Generators, rectifiers, main switchboards, circuit breakers & relays',
-    'Anchors': 'Stockless bower anchors, stud link anchor chains & kenter shackles',
+    'Anchor & Chain': 'Stockless, HHP & SHHP anchors, Danforth/plow anchors, stud-link chains & kenter shackles',
     'Ropes': 'Mooring tails, polypropylene, wire ropes & ultra-high molecular synthetic lines',
     'Stores': 'Deck consumables, engine room pneumatic tools & marine hardware supplies'
   };
@@ -58,10 +61,10 @@ export default function HomePage() {
       {/* 2. Hero Section with Local Video Background */}
       <section style={{
         position: 'relative',
-        minHeight: '84vh',
+        minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        padding: '80px 0',
+        padding: 'clamp(215px, 24vh, 260px) 0 80px',
         overflow: 'hidden'
       }}>
         {/* Background Video */}
@@ -136,7 +139,7 @@ export default function HomePage() {
               textShadow: '0 2px 10px rgba(0,0,0,0.8)',
               marginBottom: '32px'
             }}>
-              A comprehensive range of marine diesel engine spares, turbochargers, pumps, compressors, and 24/7 afloat technical voyage repairs across 450+ international ports.
+              Precision-sourced genuine, OEM, and reconditioned marine machinery, diesel engine spares, compressors, and deck hydraulics—backed by 24/7 afloat engineering and express global dispatch across 450+ ports.
             </p>
 
             {/* Action Buttons */}
@@ -159,7 +162,7 @@ export default function HomePage() {
                   textDecoration: 'none'
                 }}
               >
-                <MessageCircle size={18} />
+                <WhatsAppIcon size={18} />
                 <span>Chat on WhatsApp</span>
               </a>
 
@@ -302,7 +305,7 @@ export default function HomePage() {
               </div>
 
               <p style={{ fontSize: '1rem', lineHeight: 1.7, marginBottom: '16px', color: '#475569' }}>
-                <strong>Crest & Caliper Spares</strong> is a premier global provider of genuine and OEM marine machinery, main & auxiliary diesel engine spare parts, and comprehensive port agency engineering.
+                <strong>Crest & Caliper Spares</strong> is a premier global supplier of genuine and OEM marine machinery, low, medium &amp; high-speed diesel engine spare parts, and express delivery support. Explore genuine, OEM and reconditioned parts and equipments for all ship machineries.
               </p>
 
               <p style={{ fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '24px', color: '#64748b' }}>
@@ -351,9 +354,9 @@ export default function HomePage() {
 
           <div className="section-header">
             <span className="sub-title">Marine Products Range</span>
-            <h2 className="main-title">12 Marine Equipment Categories</h2>
+            <h2 className="main-title">{MARINE_CATEGORIES.length} Marine Equipment Categories</h2>
             <p style={{ maxWidth: '650px', margin: '14px auto 0', color: '#64748b' }}>
-              Genuine & OEM replacement machinery sourced directly for marine vessels and classified ship systems.
+              Explore genuine, OEM and reconditioned parts and equipments for all ship machineries.
             </p>
           </div>
 
@@ -489,7 +492,7 @@ export default function HomePage() {
                 gap: '8px'
               }}
             >
-              <MessageCircle size={15} />
+              <WhatsAppIcon size={15} />
               <span>Submit Vessel Enquiry via WhatsApp</span>
             </a>
           </div>
@@ -553,7 +556,7 @@ export default function HomePage() {
                 gap: '8px'
               }}
             >
-              <MessageCircle size={18} />
+              <WhatsAppIcon size={18} />
               <span>Contact via WhatsApp</span>
             </a>
 
@@ -657,6 +660,60 @@ export default function HomePage() {
                 <ArrowRight size={14} />
               </Link>
             </div>
+
+            {/* 4. Cargo Hold Cleaning */}
+            <div className="card-clean" style={{ padding: '28px', display: 'flex', flexDirection: 'column' }}>
+              <div style={{
+                width: '50px',
+                height: '50px',
+                borderRadius: '8px',
+                backgroundColor: '#fef3c7',
+                color: '#d97706',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '18px'
+              }}>
+                <SprayCan size={26} />
+              </div>
+              <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0a2540', marginBottom: '8px' }}>
+                Cargo Hold Cleaning
+              </h4>
+              <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.6, flexGrow: 1, marginBottom: '20px' }}>
+                High-pressure hydro-blasting, chemical de-scaling, lime/barrier coating, and MARPOL Annex V compliant hold preparation for grain &amp; bulk cargoes.
+              </p>
+              <Link href="/services/cargo-hold-cleaning" className="btn btn-outline" style={{ width: '100%', fontSize: '0.82rem' }}>
+                <span>Read More</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+
+            {/* 5. Pest Control Service */}
+            <div className="card-clean" style={{ padding: '28px', display: 'flex', flexDirection: 'column' }}>
+              <div style={{
+                width: '50px',
+                height: '50px',
+                borderRadius: '8px',
+                backgroundColor: '#fee2e2',
+                color: '#dc2626',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '18px'
+              }}>
+                <Bug size={26} />
+              </div>
+              <h4 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0a2540', marginBottom: '8px' }}>
+                Pest Control Service
+              </h4>
+              <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.6, flexGrow: 1, marginBottom: '20px' }}>
+                WHO &amp; IMO certified shipboard fumigation, galley &amp; accommodation disinfestation, cargo hold phytosanitary treatment, and Ship Sanitation Certificates.
+              </p>
+              <Link href="/services/pest-control" className="btn btn-outline" style={{ width: '100%', fontSize: '0.82rem' }}>
+                <span>Read More</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
 
         </div>
@@ -695,7 +752,7 @@ export default function HomePage() {
               textDecoration: 'none'
             }}
           >
-            <MessageCircle size={16} />
+            <WhatsAppIcon size={16} />
             <span>Inquire on WhatsApp (98198 99051)</span>
           </a>
         </div>

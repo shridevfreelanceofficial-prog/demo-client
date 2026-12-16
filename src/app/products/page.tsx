@@ -14,9 +14,9 @@ import {
   Ship, 
   Factory, 
   X, 
-  MessageCircle, 
   Layers
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 function ProductsContent() {
   const searchParams = useSearchParams();
@@ -24,6 +24,7 @@ function ProductsContent() {
 
   const [selectedSector, setSelectedSector] = useState<string>('marine');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedBrand, setSelectedBrand] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -38,6 +39,9 @@ function ProductsContent() {
     if (categoryParam) {
       setSelectedCategory(categoryParam);
     }
+
+    const brandParam = searchParams.get('brand');
+    setSelectedBrand(brandParam || '');
 
     const searchParam = searchParams.get('search');
     if (searchParam) {
@@ -66,6 +70,18 @@ function ProductsContent() {
       }
     }
 
+    // Brand match from URL query if set
+    if (selectedBrand.trim() !== '') {
+      const bq = selectedBrand.toLowerCase();
+      const matchBrand =
+        product.compatibleBrands.some((b) => b.toLowerCase().includes(bq) || bq.includes(b.toLowerCase())) ||
+        product.name.toLowerCase().includes(bq) ||
+        product.description.toLowerCase().includes(bq);
+      if (!matchBrand) {
+        return false;
+      }
+    }
+
     // Search query match
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
@@ -85,6 +101,7 @@ function ProductsContent() {
 
   const clearFilters = () => {
     setSelectedCategory('all');
+    setSelectedBrand('');
     setSearchQuery('');
   };
 
@@ -115,7 +132,7 @@ function ProductsContent() {
                 Marine Machinery & Spare Parts Catalog
               </h1>
               <p style={{ color: '#64748b', fontSize: '0.92rem', margin: 0 }}>
-                Explore genuine and OEM marine spare parts across our 12 certified equipment categories.
+                Explore genuine, OEM and reconditioned parts and equipments for all ship machineries
               </p>
             </div>
 
@@ -143,7 +160,7 @@ function ProductsContent() {
                 }}
               >
                 <Ship size={15} />
-                <span>Marine Products (12 Categories)</span>
+                <span>Marine Products ({MARINE_CATEGORIES.length} Categories)</span>
               </button>
 
               <button
@@ -260,7 +277,7 @@ function ProductsContent() {
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="all">All {selectedSector === 'marine' ? '12 Marine Categories' : 'Categories'}</option>
+                  <option value="all">All {selectedSector === 'marine' ? `${MARINE_CATEGORIES.length} Marine Categories` : 'Categories'}</option>
                   {currentCategories.map((cat, idx) => (
                     <option key={idx} value={cat}>
                       {cat}
@@ -323,7 +340,7 @@ function ProductsContent() {
             </div>
 
             {/* Active Filters Display */}
-            {(selectedCategory !== 'all' || searchQuery !== '') && (
+            {(selectedCategory !== 'all' || selectedBrand !== '' || searchQuery !== '') && (
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -335,6 +352,7 @@ function ProductsContent() {
               }}>
                 <div>
                   Showing <strong>{filteredProducts.length}</strong> matching products
+                  {selectedBrand ? <span> for <strong>{selectedBrand}</strong></span> : null}
                 </div>
 
                 <button 
@@ -391,7 +409,7 @@ function ProductsContent() {
                   gap: '8px'
                 }}
               >
-                <MessageCircle size={16} />
+                <WhatsAppIcon size={16} />
                 <span>Inquire on WhatsApp</span>
               </a>
             </div>

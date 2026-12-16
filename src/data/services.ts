@@ -6,10 +6,10 @@ export const SERVICES: Record<string, ServiceDetail> = {
     title: 'Marine Machinery Repair & Diesel Engine Overhaul',
     shortTitle: 'Repair & Overhaul',
     tagline: '24/7 Flying Squads, In-Situ Machining & Precision Workshop Overhauls',
-    description: 'Crest & Caliper Spares delivers world-class mechanical, electrical, and automation repair services both afloat and in major drydocks globally. Our factory-trained marine engineers specialize in main engine reconditioning, in-situ crankshaft orbital grinding, turbocharger dynamic balancing, centrifugal pump overhauls, and main switchboard troubleshooting, deploying certified flying squads with specialized diagnostic tooling within 6 to 12 hours worldwide to ensure zero vessel downtime.',
+    description: 'Crest & Caliper Spares delivers world-class mechanical, electrical, and automation repair services both afloat and in major drydocks globally. Our factory-trained marine engineers specialize in low, medium, and high-speed diesel engine reconditioning, in-situ crankshaft orbital grinding, turbocharger dynamic balancing, centrifugal pump overhauls, and main switchboard troubleshooting.',
     heroImage: '/images/service-repair.jpg',
     capabilities: [
-      'Main & Auxiliary Diesel Engine Full Overhaul (MAN B&W, Wärtsilä, Yanmar, Daihatsu)',
+      'Low, Medium & High-Speed Diesel Engine Full Overhaul (MAN B&W, Wärtsilä, Yanmar, Daihatsu)',
       'Dynamic Balancing & Reconditioning of Marine Turbochargers (ABB, Napier, Holset, MET)',
       'In-Situ Crankshaft Journal Grinding & Line Boring',
       'Plate Heat Exchanger Ultrasonic Cleaning, Re-Gasketing & Pressure Testing',
@@ -213,6 +213,148 @@ export const SERVICES: Record<string, ServiceDetail> = {
       'Dubai / Fujairah / Dammam (Middle East Hub)',
       'Houston / New Orleans / Los Angeles (Americas Hub)',
       'Busan / Shanghai / Tokyo (East Asia Hub)'
+    ],
+    emergencyAvailable: true
+  },
+
+  'cargo-hold-cleaning': {
+    slug: 'cargo-hold-cleaning',
+    title: 'Marine Cargo Hold Cleaning & Preparation',
+    shortTitle: 'Cargo Hold Cleaning',
+    tagline: 'High-Pressure Hydro-Blasting, Chemical Wash & Grain-Clean Survey Readiness',
+    description: 'Crest & Caliper Spares provides fast, comprehensive cargo hold cleaning services for bulk carriers and general cargo vessels at anchorage or berth. Our trained marine squads utilize ultra-high-pressure hydro-blasting rigs, telescopic lances, and MARPOL Annex V compliant chemical agents to remove coal, petcoke, cement, iron ore, sulfur, and salt residues—passing strict NCB, USDA, and independent hold inspection surveys on the first attempt.',
+    heroImage: '/images/ship4.jpg',
+    capabilities: [
+      'Ultra-High-Pressure (UHP) Hydro-Blasting & Telescopic Upper-Hold Washing',
+      'Loose Rust Scale, Paint Flake & Previous Cargo Residue Removal',
+      'Grain-Clean, Hospital-Clean & IMSBC Code Cargo Hold Preparation',
+      'MARPOL Annex V Compliant Wash-Water & Residue Containment',
+      'Lime Wash, Hold Block & Protective Barrier Coating Application',
+      'Bilge Well, Strum Box & Hatch Cover Track Deep Cleaning',
+      'Pre-Loading Survey Attendance & Photographic Condition Reporting'
+    ],
+    keyFeatures: [
+      {
+        title: 'First-Pass Survey Approval',
+        desc: 'Holds prepared to strict NCB, USDA, GAFTA, and charterer cleanliness standards with zero off-hire delays.',
+        iconName: 'ShieldCheck'
+      },
+      {
+        title: 'MARPOL Annex V Compliant',
+        desc: 'Biodegradable marine cleaning chemicals and controlled residue disposal adhering to IMO regulations.',
+        iconName: 'CheckCircle2'
+      },
+      {
+        title: 'Full Height Reach Gear',
+        desc: 'Equipped with cherry pickers, scaffolding, and 15m+ telescopic hydro-lances for Panamax and Capesize holds.',
+        iconName: 'Wrench'
+      },
+      {
+        title: 'Rapid Turnaround',
+        desc: 'Multi-team squads operate around the clock at anchorage or berth to meet tight laycan windows.',
+        iconName: 'Clock'
+      }
+    ],
+    processSteps: [
+      {
+        step: '01',
+        title: 'Hold Inspection & Residue Assessment',
+        desc: 'Evaluate previous cargo characteristics, rust scale condition, and target cleanliness grade.'
+      },
+      {
+        step: '02',
+        title: 'Dry Sweeping & Mechanical Descaling',
+        desc: 'Removal of loose scale, residues, and bilge debris prior to high-pressure washing.'
+      },
+      {
+        step: '03',
+        title: 'UHP Washing & Chemical Neutralization',
+        desc: 'High-pressure freshwater/seawater wash followed by neutralizer or barrier coating where required.'
+      },
+      {
+        step: '04',
+        title: 'Final Surveyor Walkthrough & Sign-Off',
+        desc: 'White-glove inspection readiness check and full photo documentation for vessel owners and charterers.'
+      }
+    ],
+    portCoverage: [
+      'Singapore & Johor Anchorages',
+      'Fujairah & Jebel Ali UAE',
+      'Rotterdam / Antwerp / Amsterdam',
+      'Mumbai / Kandla / Paradip / Vizag India',
+      'Houston / New Orleans US Gulf',
+      'Zhoushan / Rizhao / Qingdao'
+    ],
+    emergencyAvailable: true
+  },
+
+  'pest-control': {
+    slug: 'pest-control',
+    title: 'Maritime Pest Control & Ship Sanitation Service',
+    shortTitle: 'Pest Control Service',
+    tagline: 'IMO/WHO Compliant Shipboard Fumigation, Disinfestation & Quarantine Clearance',
+    description: 'Crest & Caliper Spares delivers licensed maritime pest control, fumigation, and vector management services aboard merchant vessels, offshore rigs, and cargo holds worldwide. Using WHO and IMO-approved low-toxicity formulations, our certified marine pest technicians eliminate rodents, cockroaches, bedbugs, stored-product insects, and cargo hold pests while providing full documentation for Port Health and Ship Sanitation Control Certificates.',
+    heroImage: '/images/ship3.webp',
+    capabilities: [
+      'Accommodation, Galley, Provision Store & Mess Room Disinfestation',
+      'Cargo Hold Phosphine & In-Transit / Berth Fumigation Services',
+      'Rodent Control, Deratting & Bait Station Monitoring Programs',
+      'Phytosanitary & Quarantine Pest Treatment for Agricultural Cargoes',
+      'Ship Sanitation Control Exemption / Certificate (SSCC / SSCEC) Support',
+      'Heat Treatment & Residual Gel/ULV Fogging (Zero Taint to Food Stores)',
+      'Gas-Freeing Ventilation & Clearance Certificate Issuance'
+    ],
+    keyFeatures: [
+      {
+        title: 'WHO & IMO Certified',
+        desc: 'All treatments follow International Health Regulations (IHR 2005) and IMO Recommendations on the Safe Use of Pesticides in Ships.',
+        iconName: 'ShieldCheck'
+      },
+      {
+        title: 'Crew-Safe Formulations',
+        desc: 'Odorless, non-staining, food-safe gels and targeted ULV treatments with minimal crew disruption.',
+        iconName: 'Award'
+      },
+      {
+        title: 'Port Health Documentation',
+        desc: 'Complete treatment logs, MSDS sheets, gas-clearance records, and official certificates for Port State Control.',
+        iconName: 'FileCheck'
+      },
+      {
+        title: '24/7 Anchorage Attendance',
+        desc: 'Rapid boarding via launch boat at outer anchorages, layby berths, and container terminals.',
+        iconName: 'Clock'
+      }
+    ],
+    processSteps: [
+      {
+        step: '01',
+        title: 'Vessel Inspection & Pest Identification',
+        desc: 'Thorough audit of galleys, provision rooms, cabins, and cargo holds to locate harborage areas.'
+      },
+      {
+        step: '02',
+        title: 'Targeted Treatment & Fumigation Plan',
+        desc: 'Selection of IMO/WHO-compliant gels, ULV misting, rodent baiting, or hold fumigation protocols.'
+      },
+      {
+        step: '03',
+        title: 'Execution & Safety Monitoring',
+        desc: 'Application by licensed marine fumigators with strict gas monitoring and crew safety briefing.'
+      },
+      {
+        step: '04',
+        title: 'Gas-Free Clearance & Certification',
+        desc: 'Post-treatment verification, ventilation clearance, and issuance of official sanitation certificates.'
+      }
+    ],
+    portCoverage: [
+      'Singapore & Straits OPL',
+      'Dubai / Fujairah / Sohar',
+      'Rotterdam / Hamburg / Antwerp',
+      'Mumbai / Nhava Sheva / Mundra / Chennai',
+      'Houston / Savannah / Los Angeles',
+      'Shanghai / Ningbo / Busan'
     ],
     emergencyAvailable: true
   }

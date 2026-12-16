@@ -484,13 +484,13 @@ p {
   }
 }
 
-/* Floating Emergency Action - Bottom Left */
+/* Floating Emergency Action - Bottom Right */
 .floating-hotline,
 .floating-desk-container {
   position: fixed;
   bottom: 24px;
-  left: 24px;
-  right: auto;
+  right: 24px;
+  left: auto;
   z-index: 999;
 }
 
@@ -498,8 +498,8 @@ p {
   .floating-hotline,
   .floating-desk-container {
     bottom: 16px;
-    left: 16px;
-    right: auto;
+    right: 16px;
+    left: auto;
   }
 }
 

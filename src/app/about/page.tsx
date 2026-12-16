@@ -11,7 +11,6 @@ import {
   Clock, 
   Users, 
   Wrench, 
-  MessageCircle,
   ArrowRight,
   Ship,
   Compass,
@@ -20,6 +19,7 @@ import {
   Settings
 } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function AboutPage() {
 
@@ -54,11 +54,11 @@ export default function AboutPage() {
               </h2>
 
               <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '16px' }}>
-                Crest & Caliper Spares was founded with a single mission: to provide shipowners and vessel operators with dependable, fast, and transparent marine machinery parts supply. From heavy-duty 2-stroke and 4-stroke marine diesel engine components to turbochargers, air compressors, and pumps, we stock and source equipment from leading global makers.
+                Crest &amp; Caliper Spares was founded with a single mission: to provide shipowners and vessel operators with dependable, fast, and reliable marine machinery parts supply. From heavy-duty 2-stroke and 4-stroke marine diesel engine components to turbochargers, air compressors, hydraulics, and pumps, we stock and source equipment from leading global makers.
               </p>
 
               <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '24px' }}>
-                We maintain active warehousing and technical transit hubs near major container terminals, shipyards, and bunkering anchorages. Our team consists of licensed Chief Engineers and master mariners who verify part numbers, tolerances, and Class approvals before any component leaves our facilities.
+                We have a strongly experienced technical team of licensed Chief Engineers, marine superintendents, and propulsion specialists with deep hands-on expertise across low, medium, and high-speed diesel engines, turbocharging assemblies, centrifugal purifiers, and deck hydraulic systems. Before any genuine, OEM, or reconditioned component leaves our facilities, our engineers verify OEM drawing tolerances, part number cross-references, metallurgical integrity, dynamic balancing, pressure-test compliance, and IACS Class certifications to guarantee trouble-free installation onboard.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -341,7 +341,7 @@ export default function AboutPage() {
                 gap: '8px'
               }}
             >
-              <MessageCircle size={18} />
+              <WhatsAppIcon size={18} />
               <span>Inquire on WhatsApp</span>
             </a>
             <Link 

@@ -1,6 +1,6 @@
 import { Product, ProductCategory } from '@/types';
 
-// The 12 categories strictly for Marine Products as requested
+// Marine Products Categories
 export const MARINE_CATEGORIES: ProductCategory[] = [
   'Engine Spare Parts',
   'Turbochargers',
@@ -9,11 +9,12 @@ export const MARINE_CATEGORIES: ProductCategory[] = [
   'Purifiers',
   'Heat Exchangers',
   'Compressors',
+  'Hydraulics & Cranes',
   'Valves',
   'Motors',
   'Automation Systems',
   'Electrical Equipment',
-  'Anchors',
+  'Anchor & Chain',
   'Ropes',
   'Stores'
 ];
@@ -52,7 +53,7 @@ export const PRODUCTS: Product[] = [
     },
     image: '/images/turbo_qsk19-turbocharger-hx83-assy4041703-cust4041702-288177-463456-1-j.webp',
     inStock: true,
-    leadTime: 'Immediate Dispatch / Ready in Stock',
+    leadTime: 'Immediate Dispatch',
     certification: ['ISO 9001:2015', 'Factory Tested'],
     featured: true
   },
@@ -517,16 +518,17 @@ export const PRODUCTS: Product[] = [
   // ==================== COMPRESSORS ====================
   {
     id: 'comp-marine-starting',
-    name: 'Marine Starting Air Compressor Complete Unit & Spare Parts',
+    name: 'Main Air Compressor (30-Bar 2-Stage Starting Air Unit)',
     category: 'Compressors',
     sector: 'marine',
     model: '30-Bar 2-Stage Reciprocating Unit',
-    partNumber: 'NVX-CMP-30BAR',
-    oemEquivalent: 'Tanabe / Sperre / Yanmar Standard',
-    compatibleBrands: ['Tanabe', 'Sperre', 'Yanmar', 'Matsubara'],
-    description: 'Heavy duty 30-bar marine starting air compressor and replacement valve plates, piston rings, connecting rods, and crankshafts for ship main engine starting systems.',
-    shortDescription: '30-Bar two-stage reciprocating marine starting air compressor.',
+    partNumber: 'CCS-CMP-MAIN-30BAR',
+    oemEquivalent: 'Sperre / Hatlapa / Tanabe / Yanmar Standard',
+    compatibleBrands: ['Sperre', 'Hatlapa', 'Tanabe', 'Yanmar', 'J.P. Sauer & Sohn'],
+    description: 'Heavy duty 30-bar marine main starting air compressor and replacement valve plates, piston rings, connecting rods, and crankshafts for ship propulsion engine starting air receivers.',
+    shortDescription: '30-Bar two-stage reciprocating marine main starting air compressor.',
     specifications: {
+      'Compressor Type': 'Main Air Compressor (Starting Air)',
       'Discharge Pressure': '3.0 MPa (30 Bar)',
       'FAD Capacity': '45 to 160 m³/h',
       'Cooling': 'Water Cooled or Air Cooled options',
@@ -538,30 +540,124 @@ export const PRODUCTS: Product[] = [
     certification: ['ClassNK', 'DNV', 'ABS'],
     featured: true
   },
+  {
+    id: 'comp-working-air',
+    name: 'Marine Working & Control Air Screw Compressor',
+    category: 'Compressors',
+    sector: 'marine',
+    model: 'MAS / Rotary Screw 7–10 Bar',
+    partNumber: 'CCS-CMP-WORK-10BAR',
+    oemEquivalent: 'Atlas Copco / Kaeser / Hatlapa Marine Spec',
+    compatibleBrands: ['Atlas Copco', 'Kaeser', 'Hatlapa', 'Sperre', 'Ingersoll Rand'],
+    description: 'Marine-certified oil-injected rotary screw working air and control air compressor package with integrated air dryer, oil separator elements, and low-vibration marine skid.',
+    shortDescription: '7–10 Bar marine working and instrument control air screw compressor.',
+    specifications: {
+      'Compressor Type': 'Working Air Compressor',
+      'Working Pressure': '7.0 to 10.0 Bar',
+      'Application': 'Deck Air, Pneumatic Tools & Control Systems',
+      'Power Supply': '440V / 60Hz Marine Grade'
+    },
+    image: '/images/deck_three-lobe-rotary-blower-tss-32-for-marine-sewage-1-4493-j.webp',
+    inStock: true,
+    leadTime: 'In Stock - Fast Dispatch',
+    certification: ['DNV', 'Lloyd\'s Register'],
+    featured: false
+  },
+  {
+    id: 'comp-refrigeration',
+    name: 'Marine Refrigeration & Provision Cooling Compressor',
+    category: 'Compressors',
+    sector: 'marine',
+    model: 'SMC / CMO / Semi-Hermetic Series',
+    partNumber: 'CCS-CMP-REF-SMC',
+    oemEquivalent: 'Sabroe / Bitzer / Bock / Carrier Spec',
+    compatibleBrands: ['Sabroe (Johnson Controls)', 'Bitzer', 'Bock (Danfoss)', 'Carrier Transicold', 'Daikin'],
+    description: 'Reciprocating and screw marine refrigeration compressors and genuine overhaul spares (shaft seals, valve plates, gaskets, oil pumps) for vessel provision cold rooms, HVAC chillers, and reefer cargo holds.',
+    shortDescription: 'Marine refrigeration compressor units and spares for provision rooms & HVAC.',
+    specifications: {
+      'Compressor Type': 'Refrigeration Compressor',
+      'Refrigerants': 'R404A, R407C, R134a, R449A',
+      'Application': 'Ship Provision Stores, Chilled Water HVAC & Cargo Reefers',
+      'Configuration': 'Open-Type & Semi-Hermetic'
+    },
+    image: '/images/deck_three-lobe-rotary-blower-tss-32-for-marine-sewage-1-4493-j.webp',
+    inStock: true,
+    leadTime: 'Immediate Dispatch',
+    certification: ['DNV', 'ABS', 'ISO 9001'],
+    featured: false
+  },
 
-  // ==================== ANCHORS ====================
+  // ==================== HYDRAULICS & CRANES ====================
+  {
+    id: 'hyd-crane-rexroth-pump',
+    name: 'Marine Deck Crane Axial Piston Hydraulic Pump & Motor',
+    category: 'Hydraulics & Cranes',
+    sector: 'marine',
+    model: 'A4VSO / A2FM / High-Torque Drive',
+    partNumber: 'CCS-HYD-CRANE-250',
+    oemEquivalent: 'Bosch Rexroth / Liebherr / MacGregor Spec',
+    compatibleBrands: ['Liebherr', 'MacGregor (TTS / Hägglunds)', 'Bosch Rexroth', 'Palfinger Marine', 'Kawasaki Heavy Industries', 'Parker Hannifin'],
+    description: 'Genuine, OEM, and test-bench certified hydraulic axial piston pumps, radial piston winch motors, proportional control blocks, and slew bearing seals for marine deck cargo cranes, hatch covers, and steering gears.',
+    shortDescription: 'Hydraulic piston pumps, winch motors & valves for marine deck cranes.',
+    specifications: {
+      'System Pressure': 'Up to 350 Bar (Nominal)',
+      'Equipment Fitment': 'Deck Cranes, Winches, Steering Gear & Hatch Covers',
+      'Testing': 'Full Pressure & Flow Bench Tested',
+      'Preservation': 'Nitrogen Sealed & Anti-Corrosion Packed'
+    },
+    image: '/images/service-shiphandling.jpg',
+    inStock: true,
+    leadTime: 'Stock Rotterdam & Singapore',
+    certification: ['DNV', 'ABS', 'Bureau Veritas'],
+    featured: true
+  },
+
+  // ==================== ANCHOR & CHAIN ====================
   {
     id: 'anc-ac14-marine',
-    name: 'AC-14 High Holding Power (HHP) Stockless Anchor',
-    category: 'Anchors',
+    name: 'AC-14 High Holding Power (HHP) & Spek / Hall Stockless Anchors',
+    category: 'Anchor & Chain',
     sector: 'marine',
-    model: 'AC-14 HHP (1,000kg - 15,000kg)',
-    partNumber: 'NVX-ANC-AC14',
-    oemEquivalent: 'IACS Class Certified Anchor',
-    compatibleBrands: ['WZS Marine', 'Vicor', 'Vryhof'],
-    description: 'IACS classification certified high-holding power stockless bower anchor with wide flukes for rapid penetration and double holding capacity compared to standard Hall anchors.',
-    shortDescription: 'IACS Class certified AC-14 High Holding Power marine anchor.',
+    model: 'AC-14 HHP / Spek / Hall (500kg - 20,000kg)',
+    partNumber: 'CCS-ANC-AC14-HHP',
+    oemEquivalent: 'IACS Class Certified Marine Anchors',
+    compatibleBrands: ['AC-14 HHP', 'Spek Anchor', 'Hall Stockless', 'Danforth Fluke', 'Admiralty Stock', 'Delta / Bruce Claw'],
+    description: 'IACS classification certified stockless bower anchors (AC-14 HHP, Spek, Hall), SHHP anchors, Danforth mud/fluke anchors, Admiralty stock anchors, and plow/claw anchors for commercial vessels, tugs, and offshore rigs.',
+    shortDescription: 'IACS Class certified AC-14 HHP, Spek, Hall, Danforth & SHHP marine anchors.',
     specifications: {
-      'Weight': '500 kg to 20,000 kg',
+      'Anchor Types': 'Stockless (Hall, Spek, AC-14), HHP/SHHP, Danforth, Admiralty, Plow & Claw',
+      'Weight Range': '500 kg to 20,000 kg',
       'Material': 'Normalized Cast Steel ZG200-400',
-      'Holding Power': 'Twice standard Hall anchor capacity',
-      'Testing': 'Class Pull-Test Certified'
+      'Testing': 'Class Pull-Test & Magnetic Particle Certified'
     },
     image: '/images/ship2.jpeg',
     inStock: true,
     leadTime: 'Ready in Yard (Zhoushan, Alang, Singapore)',
     certification: ['DNV', 'ClassNK', 'Lloyds Register', 'ABS'],
     featured: true
+  },
+  {
+    id: 'anc-stud-link-chain',
+    name: 'Stud-Link Marine Anchor Chain & Kenter Joining Shackles',
+    category: 'Anchor & Chain',
+    sector: 'marine',
+    model: 'Grade AM2 / AM3 / Offshore R3-R5',
+    partNumber: 'CCS-CHN-AM3-76MM',
+    oemEquivalent: 'IACS Flash-Butt Welded Chain Standard',
+    compatibleBrands: ['Grade AM2 / AM3', 'Offshore R3 / R4 / R5', 'Stud-Link Chain', 'Studless Chain', 'Kenter & Swivel Shackles'],
+    description: 'Flash-butt welded marine stud-link and studless anchor chain cables supplied in 27.5m shots with certified Kenter joining shackles, anchor end shackles, and swivel shackles.',
+    shortDescription: 'Stud-link and studless anchor chains (AM2/AM3/R3-R5) with Kenter shackles.',
+    specifications: {
+      'Diameter Range': '16 mm to 162 mm',
+      'Steel Grades': 'Grade 2 (AM2), Grade 3 (AM3), Offshore R3 / R4 / R5',
+      'Accessories': 'Kenter Shackles, Swivel Shackles, Anchor End Shackles',
+      'Standard Shot': '27.5 Meters per Shot'
+    },
+    image: '/images/ship2.jpeg',
+    inStock: true,
+    leadTime: 'Ready at Major Port Yards',
+    certification: ['DNV', 'ABS', 'ClassNK', 'BV'],
+    featured: false
   },
 
   // ==================== ROPES ====================

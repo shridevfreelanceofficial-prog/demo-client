@@ -8,11 +8,9 @@ import ProductModal from '@/components/ProductModal';
 import { 
   ChevronRight, 
   Ship, 
-  CheckCircle2, 
   ShieldCheck, 
   Clock, 
   Phone, 
-  MessageCircle, 
   Box, 
   Copy, 
   Check, 
@@ -25,6 +23,7 @@ import {
   FileCheck2,
   PackageCheck
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 import { COMPANY_INFO } from '@/data/company';
 
 interface ProductDetailClientProps {
@@ -87,10 +86,6 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
               <span className="badge badge-blue" style={{ fontSize: '0.78rem', padding: '4px 10px' }}>
                 {product.sector === 'marine' ? <Ship size={13} /> : <Factory size={13} />}
                 <span>{product.sector === 'marine' ? 'Marine Class Grade' : 'Industrial Equipment'}</span>
-              </span>
-
-              <span className="badge badge-green" style={{ fontSize: '0.78rem', padding: '4px 10px' }}>
-                <CheckCircle2 size={13} /> {product.inStock ? 'Ready in Physical Stock' : 'Fast Dispatch'}
               </span>
             </div>
 
@@ -412,7 +407,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                         gap: '8px'
                       }}
                     >
-                      <MessageCircle size={18} />
+                      <WhatsAppIcon size={18} />
                       <span>Inquire on WhatsApp (98198 99051)</span>
                     </a>
 

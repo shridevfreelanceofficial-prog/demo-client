@@ -2,14 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { 
-  CheckCircle2, 
   Eye, 
-  MessageCircle,
   Cpu,
   Layers,
   ShieldCheck,
   Clock
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 interface ProductCardProps {
   product: Product;
@@ -40,7 +39,7 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
         transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease'
       }}
     >
-      {/* Top Header Strip: Badges */}
+      {/* Top Header Strip: Category Badge */}
       <div 
         style={{
           padding: '14px 18px 10px',
@@ -65,22 +64,6 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
           }}
         >
           {product.category}
-        </span>
-
-        <span 
-          style={{
-            fontSize: '0.72rem',
-            fontWeight: 700,
-            color: product.inStock ? '#15803d' : '#0369a1',
-            backgroundColor: product.inStock ? '#dcfce7' : '#f0f9ff',
-            padding: '3px 8px',
-            borderRadius: '4px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '4px'
-          }}
-        >
-          <CheckCircle2 size={12} /> {product.inStock ? 'Ready in Stock' : product.leadTime}
         </span>
       </div>
 
@@ -271,7 +254,7 @@ export default function ProductCard({ product, onViewDetails }: ProductCardProps
               transition: 'all 0.15s ease'
             }}
           >
-            <MessageCircle size={14} />
+            <WhatsAppIcon size={14} />
             <span>Inquire</span>
           </a>
         </div>

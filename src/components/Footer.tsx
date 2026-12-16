@@ -84,25 +84,17 @@ export default function Footer() {
           {/* Column 1: Brand & Contact Info */}
           <div>
             <Link href="/" style={{ display: 'inline-block', marginBottom: '20px' }}>
-              <div style={{
-                backgroundColor: '#ffffff',
-                padding: '10px 18px',
-                borderRadius: '10px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                boxShadow: '0 6px 20px rgba(0,0,0,0.3)'
-              }}>
-                <img 
-                  src="/images/crest-caliper-logo.jpg" 
-                  alt="Crest & Caliper Spares" 
-                  style={{
-                    height: '68px',
-                    width: 'auto',
-                    objectFit: 'contain',
-                    display: 'block'
-                  }}
-                />
-              </div>
+              <img 
+                src="/images/crest-caliper-logo.png" 
+                alt="Crest & Caliper Spares" 
+                style={{
+                  height: '84px',
+                  width: 'auto',
+                  maxWidth: '100%',
+                  objectFit: 'contain',
+                  display: 'block'
+                }}
+              />
             </Link>
 
             <p style={{ lineHeight: 1.6, marginBottom: '20px', color: '#cbd5e1', fontSize: '0.88rem' }}>
@@ -207,6 +199,24 @@ export default function Footer() {
                 </Link>
                 <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginLeft: '22px' }}>
                   Time-critical air freight, door-to-deck customs clearance
+                </div>
+              </li>
+              <li>
+                <Link href="/services/cargo-hold-cleaning" style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <ArrowRight size={14} color="#38bdf8" />
+                  <span>Cargo Hold Cleaning</span>
+                </Link>
+                <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginLeft: '22px' }}>
+                  Hydro-blasting, descaling &amp; grain-clean hold preparation
+                </div>
+              </li>
+              <li>
+                <Link href="/services/pest-control" style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <ArrowRight size={14} color="#38bdf8" />
+                  <span>Pest Control Service</span>
+                </Link>
+                <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginLeft: '22px' }}>
+                  IMO/WHO certified ship fumigation &amp; sanitation
                 </div>
               </li>
               <li>

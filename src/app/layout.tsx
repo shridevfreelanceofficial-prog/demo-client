@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Crest & Caliper Spares' }],
   icons: {
-    icon: '/images/crest-caliper-logo.jpg',
-    apple: '/images/crest-caliper-logo.jpg'
+    icon: '/images/crest-caliper-logo.png',
+    apple: '/images/crest-caliper-logo.png'
   },
   robots: 'index, follow'
 };

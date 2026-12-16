@@ -16,61 +16,188 @@ import {
   Sparkles, 
   PlaneTakeoff,
   Clock,
-  MessageCircle,
   Layers,
-  ArrowRight
+  ArrowRight,
+  SprayCan,
+  Bug,
+  Anchor,
+  Gauge
 } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/company';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
-// 6 Nested product categories with 3-level hierarchy (Category -> Main/Aux Engine -> Brands)
-export const NESTED_PRODUCT_CATEGORIES = [
+export interface ProductGroup {
+  label: string;
+  color: string;
+  items: string[];
+  queryType?: 'brand' | 'search';
+}
+
+export interface NestedProductCategory {
+  name: string;
+  param: string;
+  icon: React.ComponentType<{ size?: number; style?: React.CSSProperties; color?: string }>;
+  description: string;
+  groups: ProductGroup[];
+}
+
+// Nested product categories with structured sub-groups
+export const NESTED_PRODUCT_CATEGORIES: NestedProductCategory[] = [
   {
     name: 'Engine Spare Parts',
     param: 'Engine Spare Parts',
     icon: Wrench,
     description: 'Pistons, liners, cylinder heads, crankshafts & fuel injection systems',
-    mainEngineBrands: ['MAN B&W', 'Wärtsilä', 'Yanmar', 'Daihatsu', 'Mitsubishi (MHI)', 'Sulzer', 'Himsen (Hyundai)'],
-    auxEngineBrands: ['Cummins', 'Caterpillar (CAT)', 'Yanmar', 'Daihatsu', 'Volvo Penta', 'Scania', 'Deutz']
+    groups: [
+      {
+        label: 'Low Speed Engine',
+        color: '#0284c7',
+        items: ['MAN B&W', 'Wärtsilä', 'Mitsubishi (MHI)', 'Sulzer', 'Himsen (Hyundai)'],
+        queryType: 'brand'
+      },
+      {
+        label: 'Medium Speed Engine',
+        color: '#0d9488',
+        items: ['Yanmar', 'Daihatsu'],
+        queryType: 'brand'
+      },
+      {
+        label: 'High Speed Engine',
+        color: '#2563eb',
+        items: ['Cummins', 'Caterpillar (CAT)', 'Volvo Penta', 'Scania', 'Deutz'],
+        queryType: 'brand'
+      }
+    ]
   },
   {
     name: 'Turbochargers',
     param: 'Turbochargers',
     icon: Sparkles,
     description: 'Complete assemblies, rotor shafts, turbine blades & nozzle rings',
-    mainEngineBrands: ['ABB / Accelleron', 'MAN Energy Solutions', 'Mitsubishi (MET)', 'Napier', 'PBS Turbo'],
-    auxEngineBrands: ['IHI', 'Holset', 'Garrett', 'BorgWarner', 'Schwitzer', 'Napier']
+    groups: [
+      {
+        label: 'Marine Turbocharger Brands',
+        color: '#0284c7',
+        items: ['ABB / Accelleron', 'MAN Energy Solutions', 'Mitsubishi (MET)', 'Napier', 'PBS Turbo', 'IHI', 'Holset', 'Garrett', 'BorgWarner', 'Schwitzer'],
+        queryType: 'brand'
+      }
+    ]
   },
   {
     name: 'Pumps',
     param: 'Pumps',
     icon: Ship,
     description: 'Screw, centrifugal, ballast, cargo & oily bilge pump systems',
-    mainEngineBrands: ['IMO', 'Desmi', 'Taiko Kikai', 'Shinko', 'Teikoku', 'Naniwa'],
-    auxEngineBrands: ['Allweiler', 'Hamworthy', 'Grundfos', 'Iron Pump', 'Heishin', 'Thune Eureka']
+    groups: [
+      {
+        label: 'Marine Pump Brands',
+        color: '#0284c7',
+        items: ['IMO', 'Desmi', 'Taiko Kikai', 'Shinko', 'Teikoku', 'Naniwa', 'Allweiler', 'Hamworthy', 'Grundfos', 'Iron Pump', 'Heishin', 'Thune Eureka'],
+        queryType: 'brand'
+      }
+    ]
+  },
+  {
+    name: 'Compressors',
+    param: 'Compressors',
+    icon: Gauge,
+    description: 'Main air, working air & refrigeration compressors and overhaul kits',
+    groups: [
+      {
+        label: 'Compressor Categories',
+        color: '#0284c7',
+        items: ['Main Air Compressor', 'Working Air Compressor', 'Refrigeration Compressor'],
+        queryType: 'search'
+      },
+      {
+        label: 'Marine Compressor Brands',
+        color: '#10b981',
+        items: ['Sperre', 'Hatlapa', 'Tanabe', 'Yanmar', 'Atlas Copco', 'J.P. Sauer & Sohn', 'Kaeser', 'Sabroe', 'Bitzer', 'Bock (Danfoss)', 'Carrier Transicold'],
+        queryType: 'brand'
+      }
+    ]
+  },
+  {
+    name: 'Hydraulics & Cranes',
+    param: 'Hydraulics & Cranes',
+    icon: Factory,
+    description: 'Deck cranes, hydraulic piston pumps, winch motors & control valves',
+    groups: [
+      {
+        label: 'Marine Deck Crane Brands',
+        color: '#0284c7',
+        items: ['Liebherr', 'MacGregor', 'Palfinger Marine', 'TTS / Hägglunds', 'Heila Cranes', 'DMC (Daehan)'],
+        queryType: 'brand'
+      },
+      {
+        label: 'Marine Hydraulic Brands',
+        color: '#10b981',
+        items: ['Bosch Rexroth', 'Parker Hannifin', 'Kawasaki Heavy Industries', 'Danfoss Power Solutions', 'Staffa'],
+        queryType: 'brand'
+      }
+    ]
+  },
+  {
+    name: 'Anchor & Chain',
+    param: 'Anchor & Chain',
+    icon: Anchor,
+    description: 'Stockless, HHP & SHHP anchors, stud-link chains & joining shackles',
+    groups: [
+      {
+        label: 'Ship Anchor Types',
+        color: '#0284c7',
+        items: ['AC-14 HHP', 'Spek Anchor', 'Hall Stockless', 'SHHP Anchor', 'Danforth Fluke', 'Admiralty Stock', 'Delta / CQR Plow', 'Bruce Claw'],
+        queryType: 'brand'
+      },
+      {
+        label: 'Anchor Chain & Shackles',
+        color: '#10b981',
+        items: ['Stud-Link Chain', 'Studless Chain', 'Grade AM2 / AM3', 'Offshore R3 / R4 / R5', 'Kenter & Swivel Shackles'],
+        queryType: 'brand'
+      }
+    ]
   },
   {
     name: 'Navigation Equipment',
     param: 'Navigation Equipment',
     icon: Layers,
     description: 'Radar scanners, ECDIS, gyrocompasses & GMDSS communication systems',
-    mainEngineBrands: ['Furuno', 'JRC', 'Sperry Marine', 'Raytheon Anschütz', 'Simrad'],
-    auxEngineBrands: ['Kongsberg Maritime', 'Tokyo Keiki', 'Sailor', 'Transas', 'Kelvin Hughes']
+    groups: [
+      {
+        label: 'Navigation & Bridge Brands',
+        color: '#0284c7',
+        items: ['Furuno', 'JRC', 'Sperry Marine', 'Raytheon Anschütz', 'Simrad', 'Kongsberg Maritime', 'Tokyo Keiki', 'Sailor', 'Transas', 'Kelvin Hughes'],
+        queryType: 'brand'
+      }
+    ]
   },
   {
     name: 'Purifiers',
     param: 'Purifiers',
     icon: Layers,
     description: 'Fuel oil & lube oil centrifugal separators, bowls & seal rings',
-    mainEngineBrands: ['Alfa Laval', 'GEA Westfalia', 'Mitsubishi Kakoki (SJ)'],
-    auxEngineBrands: ['Alfa Laval', 'GEA Westfalia', 'Samgong', 'Mahle / Filtration']
+    groups: [
+      {
+        label: 'Centrifugal Purifier Brands',
+        color: '#0284c7',
+        items: ['Alfa Laval', 'GEA Westfalia', 'Mitsubishi Kakoki (SJ)', 'Samgong', 'Mahle / Filtration'],
+        queryType: 'brand'
+      }
+    ]
   },
   {
     name: 'Heat Exchangers',
     param: 'Heat Exchangers',
     icon: Factory,
     description: 'Plate & shell-and-tube coolers, titanium plates & OEM gaskets',
-    mainEngineBrands: ['Alfa Laval', 'Sondex / Danfoss', 'APV (SPX FLOW)', 'Kelvion (GEA)', 'SWEP'],
-    auxEngineBrands: ['Alfa Laval', 'Sondex', 'Hisaka Works', 'Tranter', 'Kelvion']
+    groups: [
+      {
+        label: 'Heat Exchanger Brands',
+        color: '#0284c7',
+        items: ['Alfa Laval', 'Sondex / Danfoss', 'APV (SPX FLOW)', 'Kelvion (GEA)', 'SWEP', 'Hisaka Works', 'Tranter'],
+        queryType: 'brand'
+      }
+    ]
   }
 ];
 
@@ -88,6 +215,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
   const [servicesHover, setServicesHover] = useState(false);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
   const pathname = usePathname();
+  const isHome = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,13 +236,27 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
 
   return (
     <>
-      {/* Top Header Bar - Deep Navy (Exact styling like before) */}
+      <div
+        style={isHome ? {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 90,
+          backgroundColor: 'transparent'
+        } : {
+          position: 'relative',
+          zIndex: 90,
+          backgroundColor: 'transparent'
+        }}
+      >
+      {/* Top Header Bar */}
       <div style={{
-        backgroundColor: '#0a2540',
+        backgroundColor: isHome ? 'transparent' : '#0a2540',
         color: '#e2e8f0',
         padding: '7px 0',
         fontSize: '0.8rem',
-        borderBottom: '1px solid rgba(255,255,255,0.08)',
+        borderBottom: '1px solid rgba(255,255,255,0.12)',
         zIndex: 100,
         position: 'relative'
       }}>
@@ -133,7 +275,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
               rel="noopener noreferrer"
               style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#22c55e', fontWeight: 700, textDecoration: 'none' }}
             >
-              <MessageCircle size={13} />
+              <WhatsAppIcon size={13} />
               <span>WhatsApp: 98198 99051</span>
             </a>
             <span style={{ color: '#475569' }} className="nav-desktop-only">•</span>
@@ -158,15 +300,14 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
         </div>
       </div>
 
-      {/* Main Navigation Bar - Clean White Background (Exact styling like before) */}
+      {/* Main Navigation Bar - Transparent (No Background Color, No Box Shadow) */}
       <header 
         style={{
-          position: 'sticky',
-          top: 0,
+          position: 'relative',
           zIndex: 90,
-          backgroundColor: '#ffffff',
-          boxShadow: scrolled ? '0 4px 15px rgba(0,0,0,0.08)' : '0 1px 3px rgba(0,0,0,0.05)',
-          borderBottom: '1px solid #e2e8f0',
+          backgroundColor: 'transparent',
+          boxShadow: 'none',
+          borderBottom: 'none',
           transition: 'all 0.25s ease'
         }}
         onMouseLeave={() => {
@@ -174,32 +315,32 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
           setServicesHover(false);
         }}
       >
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: '88px', padding: '10px 16px' }}>
+        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: '112px', padding: '6px 16px', gap: '12px' }}>
           
-          {/* Logo (Exact styling like before) */}
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
+          {/* Logo */}
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}>
             <img 
-              src="/images/crest-caliper-logo.jpg" 
+              src="/images/crest-caliper-logo.png" 
               alt="Crest & Caliper Spares" 
               style={{
-                height: 'clamp(58px, 9vw, 80px)',
+                height: 'clamp(84px, 11vw, 148px)',
                 width: 'auto',
-                maxWidth: '300px',
+                maxWidth: 'min(440px, 58vw)',
                 objectFit: 'contain',
                 display: 'block'
               }}
             />
           </Link>
 
-          {/* Desktop Nav Items (Exact styling like before) */}
-          <nav style={{ display: 'none', alignItems: 'center', gap: '26px' }} className="desktop-nav">
+          {/* Desktop Nav Items */}
+          <nav style={{ display: 'none', alignItems: 'center', gap: 'clamp(16px, 2vw, 26px)' }} className="desktop-nav">
             
             <Link 
               href="/"
               style={{
                 fontSize: '0.92rem',
                 fontWeight: 700,
-                color: pathname === '/' ? '#0284c7' : '#0a2540',
+                color: pathname === '/' ? '#38bdf8' : (isHome ? '#f8fafc' : '#0a2540'),
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '10px 0',
@@ -214,7 +355,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
               style={{
                 fontSize: '0.92rem',
                 fontWeight: 700,
-                color: pathname === '/about' ? '#0284c7' : '#0a2540',
+                color: pathname === '/about' ? (isHome ? '#38bdf8' : '#0284c7') : (isHome ? '#f8fafc' : '#0a2540'),
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '10px 0',
@@ -240,7 +381,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                   gap: '4px',
                   fontSize: '0.92rem',
                   fontWeight: 700,
-                  color: (pathname.startsWith('/products') || productsHover) ? '#0284c7' : '#0a2540',
+                  color: (pathname.startsWith('/products') || productsHover) ? (isHome ? '#38bdf8' : '#0284c7') : (isHome ? '#f8fafc' : '#0a2540'),
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                   transition: 'color 0.2s ease'
@@ -274,7 +415,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                   gap: '4px',
                   fontSize: '0.92rem',
                   fontWeight: 700,
-                  color: (pathname.startsWith('/services') || servicesHover) ? '#0284c7' : '#0a2540',
+                  color: (pathname.startsWith('/services') || servicesHover) ? (isHome ? '#38bdf8' : '#0284c7') : (isHome ? '#f8fafc' : '#0a2540'),
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
                   transition: 'color 0.2s ease'
@@ -414,6 +555,82 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                       <div style={{ fontSize: '0.74rem', color: '#64748b' }}>AOG air charter, door-to-deck</div>
                     </div>
                   </Link>
+
+                  <Link 
+                    href="/services/cargo-hold-cleaning"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '10px',
+                      borderRadius: '8px',
+                      backgroundColor: '#f8fafc',
+                      textDecoration: 'none',
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = '#f0f9ff';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#f8fafc';
+                    }}
+                  >
+                    <div style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '6px',
+                      backgroundColor: '#fef3c7',
+                      color: '#d97706',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}>
+                      <SprayCan size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#0a2540', fontSize: '0.92rem' }}>Cargo Hold Cleaning</div>
+                      <div style={{ fontSize: '0.74rem', color: '#64748b' }}>High-pressure washing & IMSBC prep</div>
+                    </div>
+                  </Link>
+
+                  <Link 
+                    href="/services/pest-control"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '10px',
+                      borderRadius: '8px',
+                      backgroundColor: '#f8fafc',
+                      textDecoration: 'none',
+                      transition: 'all 0.2s ease'
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = '#f0f9ff';
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#f8fafc';
+                    }}
+                  >
+                    <div style={{
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '6px',
+                      backgroundColor: '#fee2e2',
+                      color: '#dc2626',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0
+                    }}>
+                      <Bug size={18} />
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 700, color: '#0a2540', fontSize: '0.92rem' }}>Pest Control Service</div>
+                      <div style={{ fontSize: '0.74rem', color: '#64748b' }}>IMO/WHO ship fumigation & sanitation</div>
+                    </div>
+                  </Link>
                 </div>
               )}
             </div>
@@ -423,7 +640,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
               style={{
                 fontSize: '0.92rem',
                 fontWeight: 700,
-                color: pathname === '/contact' ? '#0284c7' : '#0a2540',
+                color: pathname === '/contact' ? (isHome ? '#38bdf8' : '#0284c7') : (isHome ? '#f8fafc' : '#0a2540'),
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
                 padding: '10px 0',
@@ -455,7 +672,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                 gap: '6px'
               }}
             >
-              <MessageCircle size={16} />
+              <WhatsAppIcon size={16} />
               <span className="rfq-btn-text">WhatsApp 98198 99051</span>
             </a>
 
@@ -468,9 +685,9 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                 width: '42px',
                 height: '42px',
                 borderRadius: '6px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: mobileMenuOpen ? '#0a2540' : '#ffffff',
-                color: mobileMenuOpen ? '#ffffff' : '#0a2540',
+                border: isHome ? '1px solid rgba(255,255,255,0.35)' : '1px solid #cbd5e1',
+                backgroundColor: mobileMenuOpen ? '#0284c7' : 'transparent',
+                color: mobileMenuOpen ? '#ffffff' : (isHome ? '#ffffff' : '#0a2540'),
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -509,7 +726,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
               style={{
                 padding: '24px 16px',
                 display: 'grid',
-                gridTemplateColumns: '300px 1fr 1fr 280px',
+                gridTemplateColumns: '280px 1fr 270px',
                 gap: '24px'
               }}
             >
@@ -533,7 +750,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                   Marine Categories
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
                   {NESTED_PRODUCT_CATEGORIES.map((cat, idx) => {
                     const Icon = cat.icon;
                     const isSelected = activeCategoryIndex === idx;
@@ -545,7 +762,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          padding: '10px 12px',
+                          padding: '8px 12px',
                           borderRadius: '6px',
                           backgroundColor: isSelected ? '#0a2540' : 'transparent',
                           color: isSelected ? '#ffffff' : '#1e293b',
@@ -563,11 +780,11 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                             color: isSelected ? '#ffffff' : '#1e293b',
                             textDecoration: 'none',
                             fontWeight: isSelected ? 700 : 500,
-                            fontSize: '0.88rem',
+                            fontSize: '0.86rem',
                             flex: 1
                           }}
                         >
-                          <Icon size={16} style={{ color: isSelected ? '#38bdf8' : '#0284c7' }} />
+                          <Icon size={15} style={{ color: isSelected ? '#38bdf8' : '#0284c7' }} />
                           <span>{cat.name}</span>
                         </Link>
                         <ChevronRight size={14} style={{ opacity: isSelected ? 1 : 0.4 }} />
@@ -576,7 +793,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                   })}
                 </div>
 
-                <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
+                <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
                   <Link
                     href="/products"
                     onClick={() => setProductsHover(false)}
@@ -595,124 +812,86 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                 </div>
               </div>
 
-              {/* Column 2: Main Engine Brands for Selected Category */}
-              <div 
+              {/* Middle Columns: Dynamic Groups for Selected Category */}
+              <div
                 style={{
                   borderRight: '1px solid #f1f5f9',
-                  paddingRight: '16px'
+                  paddingRight: '16px',
+                  display: 'grid',
+                  gridTemplateColumns: activeCategory.groups.length === 1
+                    ? '1fr'
+                    : activeCategory.groups.length === 2
+                      ? 'repeat(2, 1fr)'
+                      : 'repeat(3, 1fr)',
+                  gap: '18px',
+                  alignContent: 'start'
                 }}
               >
-                <div 
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: '#0a2540',
-                    marginBottom: '12px',
-                    backgroundColor: '#f8fafc',
-                    padding: '6px 10px',
-                    borderRadius: '4px'
-                  }}
-                >
-                  <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0284c7' }}></span>
-                  1. Main Engine Brands
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  {activeCategory.mainEngineBrands.map((brand) => (
-                    <Link
-                      key={brand}
-                      href={`/products?category=${encodeURIComponent(activeCategory.param)}&brand=${encodeURIComponent(brand)}&engineType=main`}
-                      onClick={() => setProductsHover(false)}
+                {activeCategory.groups.map((group) => (
+                  <div key={group.label}>
+                    <div
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '8px 10px',
-                        borderRadius: '5px',
-                        color: '#334155',
-                        fontSize: '0.86rem',
-                        textDecoration: 'none',
-                        transition: 'all 0.15s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = '#f0f9ff';
-                        e.currentTarget.style.color = '#0284c7';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = '#334155';
+                        gap: '6px',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.07em',
+                        color: '#0a2540',
+                        marginBottom: '10px',
+                        backgroundColor: '#f8fafc',
+                        padding: '6px 10px',
+                        borderRadius: '4px'
                       }}
                     >
-                      <span>{brand}</span>
-                      <ChevronRight size={13} style={{ opacity: 0.3 }} />
-                    </Link>
-                  ))}
-                </div>
-              </div>
+                      <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: group.color }}></span>
+                      {group.label}
+                    </div>
 
-              {/* Column 3: Auxiliary Engine Brands for Selected Category */}
-              <div 
-                style={{
-                  borderRight: '1px solid #f1f5f9',
-                  paddingRight: '16px'
-                }}
-              >
-                <div 
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: '#0a2540',
-                    marginBottom: '12px',
-                    backgroundColor: '#f8fafc',
-                    padding: '6px 10px',
-                    borderRadius: '4px'
-                  }}
-                >
-                  <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10b981' }}></span>
-                  2. Auxiliary Engine Brands
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  {activeCategory.auxEngineBrands.map((brand) => (
-                    <Link
-                      key={brand}
-                      href={`/products?category=${encodeURIComponent(activeCategory.param)}&brand=${encodeURIComponent(brand)}&engineType=aux`}
-                      onClick={() => setProductsHover(false)}
+                    <div
                       style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '8px 10px',
-                        borderRadius: '5px',
-                        color: '#334155',
-                        fontSize: '0.86rem',
-                        textDecoration: 'none',
-                        transition: 'all 0.15s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = '#ecfdf5';
-                        e.currentTarget.style.color = '#059669';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'transparent';
-                        e.currentTarget.style.color = '#334155';
+                        display: activeCategory.groups.length === 1 ? 'grid' : 'flex',
+                        gridTemplateColumns: activeCategory.groups.length === 1 ? 'repeat(2, 1fr)' : undefined,
+                        flexDirection: activeCategory.groups.length === 1 ? undefined : 'column',
+                        gap: '3px'
                       }}
                     >
-                      <span>{brand}</span>
-                      <ChevronRight size={13} style={{ opacity: 0.3 }} />
-                    </Link>
-                  ))}
-                </div>
+                      {group.items.map((item) => {
+                        const queryKey = group.queryType === 'search' ? 'search' : 'brand';
+                        return (
+                          <Link
+                            key={item}
+                            href={`/products?category=${encodeURIComponent(activeCategory.param)}&${queryKey}=${encodeURIComponent(item)}`}
+                            onClick={() => setProductsHover(false)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              padding: '7px 10px',
+                              borderRadius: '5px',
+                              color: '#334155',
+                              fontSize: '0.84rem',
+                              textDecoration: 'none',
+                              transition: 'all 0.15s ease'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = '#f0f9ff';
+                              e.currentTarget.style.color = '#0284c7';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = 'transparent';
+                              e.currentTarget.style.color = '#334155';
+                            }}
+                          >
+                            <span>{item}</span>
+                            <ChevronRight size={13} style={{ opacity: 0.3 }} />
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
 
               {/* Column 4: 24/7 Marine Desk Card */}
@@ -774,7 +953,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                       textAlign: 'center'
                     }}
                   >
-                    <MessageCircle size={15} /> WhatsApp: 98198 99051
+                    <WhatsAppIcon size={15} /> WhatsApp: 98198 99051
                   </a>
 
                   <a
@@ -838,7 +1017,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                   textDecoration: 'none'
                 }}
               >
-                <MessageCircle size={15} />
+                <WhatsAppIcon size={15} />
                 <span>WhatsApp</span>
               </a>
 
@@ -992,51 +1171,35 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
 
                           {isCatOpen && (
                             <div style={{ padding: '0 4px 10px 4px', fontSize: '0.8rem' }}>
-                              <div style={{ fontWeight: 700, color: '#0284c7', margin: '4px 0 4px 0' }}>
-                                1. Main Engine Brands:
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', marginBottom: '8px' }}>
-                                {cat.mainEngineBrands.map(b => (
-                                  <Link
-                                    key={b}
-                                    href={`/products?category=${encodeURIComponent(cat.param)}&brand=${encodeURIComponent(b)}&engineType=main`}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    style={{
-                                      backgroundColor: '#f1f5f9',
-                                      color: '#334155',
-                                      padding: '3px 7px',
-                                      borderRadius: '4px',
-                                      textDecoration: 'none',
-                                      fontSize: '0.75rem'
-                                    }}
-                                  >
-                                    {b}
-                                  </Link>
-                                ))}
-                              </div>
-
-                              <div style={{ fontWeight: 700, color: '#10b981', margin: '4px 0 4px 0' }}>
-                                2. Auxiliary Engine Brands:
-                              </div>
-                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                                {cat.auxEngineBrands.map(b => (
-                                  <Link
-                                    key={b}
-                                    href={`/products?category=${encodeURIComponent(cat.param)}&brand=${encodeURIComponent(b)}&engineType=aux`}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    style={{
-                                      backgroundColor: '#f1f5f9',
-                                      color: '#334155',
-                                      padding: '3px 7px',
-                                      borderRadius: '4px',
-                                      textDecoration: 'none',
-                                      fontSize: '0.75rem'
-                                    }}
-                                  >
-                                    {b}
-                                  </Link>
-                                ))}
-                              </div>
+                              {cat.groups.map((group) => {
+                                const queryKey = group.queryType === 'search' ? 'search' : 'brand';
+                                return (
+                                  <div key={group.label} style={{ marginBottom: '8px' }}>
+                                    <div style={{ fontWeight: 700, color: group.color, margin: '4px 0' }}>
+                                      {group.label}:
+                                    </div>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                                      {group.items.map(b => (
+                                        <Link
+                                          key={b}
+                                          href={`/products?category=${encodeURIComponent(cat.param)}&${queryKey}=${encodeURIComponent(b)}`}
+                                          onClick={() => setMobileMenuOpen(false)}
+                                          style={{
+                                            backgroundColor: '#f1f5f9',
+                                            color: '#334155',
+                                            padding: '3px 7px',
+                                            borderRadius: '4px',
+                                            textDecoration: 'none',
+                                            fontSize: '0.75rem'
+                                          }}
+                                        >
+                                          {b}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                );
+                              })}
                             </div>
                           )}
                         </div>
@@ -1104,6 +1267,22 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
                       <PlaneTakeoff size={16} color="#7c3aed" />
                       <span>Express Shipment</span>
                     </Link>
+                    <Link 
+                      href="/services/cargo-hold-cleaning" 
+                      onClick={() => setMobileMenuOpen(false)} 
+                      style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px', borderRadius: '6px', backgroundColor: '#f8fafc', color: '#0a2540', fontWeight: 600, fontSize: '0.85rem', textDecoration: 'none' }}
+                    >
+                      <SprayCan size={16} color="#d97706" />
+                      <span>Cargo Hold Cleaning</span>
+                    </Link>
+                    <Link 
+                      href="/services/pest-control" 
+                      onClick={() => setMobileMenuOpen(false)} 
+                      style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px', borderRadius: '6px', backgroundColor: '#f8fafc', color: '#0a2540', fontWeight: 600, fontSize: '0.85rem', textDecoration: 'none' }}
+                    >
+                      <Bug size={16} color="#dc2626" />
+                      <span>Pest Control Service</span>
+                    </Link>
                   </div>
                 )}
               </div>
@@ -1133,6 +1312,7 @@ export default function Navbar({ onOpenRFQ }: NavbarProps = {}) {
           </div>
         )}
       </header>
+      </div>
 
       {/* Backdrop for open mobile menu */}
       {mobileMenuOpen && (

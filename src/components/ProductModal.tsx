@@ -7,13 +7,12 @@ import {
   X, 
   ShieldCheck, 
   Clock, 
-  CheckCircle2, 
   Box,
   ExternalLink,
-  MessageCircle,
   Cpu,
   Layers
 } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 interface ProductModalProps {
   product: Product | null;
@@ -138,12 +137,9 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
 
             <div style={{ background: '#f8fafc', padding: '12px 16px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
               <div style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
-                Stock & Availability
+                Dispatch &amp; Lead Time
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
-                <span className="badge badge-green" style={{ fontSize: '0.75rem' }}>
-                  <CheckCircle2 size={12} /> {product.inStock ? 'Ready in Stock' : 'Fast Delivery'}
-                </span>
                 <span className="badge badge-blue" style={{ fontSize: '0.75rem' }}>
                   {product.leadTime}
                 </span>
@@ -288,7 +284,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
                   gap: '8px'
                 }}
               >
-                <MessageCircle size={16} />
+                <WhatsAppIcon size={16} />
                 <span>Inquire on WhatsApp</span>
               </a>
             </div>
